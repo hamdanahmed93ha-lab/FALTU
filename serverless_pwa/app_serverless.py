@@ -388,3 +388,4 @@ else:
     fig_r = px.bar(scope, x="dept_code", color="pred_risk", barmode="group", color_discrete_map=RISK_COLORS, title="Risk Distribution")
     st.plotly_chart(style_plotly(fig_r), use_container_width=True)
     st.dataframe(scope[["student_id", "name", "dept_code", "year_of_study", "attendance_pct", "pred_cgpa", "pred_risk", "persona"]], use_container_width=True, hide_index=True)
+
