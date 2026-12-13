@@ -5,7 +5,9 @@ import pyodide_js
 
 await pyodide_js.loadPackage("sqlite3")
 
-import sqlite3from datetime import date, timedelta
+import sqlite3
+from datetime import date, timedelta
+
 import numpy as np
 import pandas as pd
 import plotly.express as px
