@@ -1,0 +1,15 @@
+{
+  "name": "F-A-L-T-U University ERP",
+  "short_name": "F-A-L-T-U",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#02060D",
+  "theme_color": "#02060D",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2997/2997322.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
