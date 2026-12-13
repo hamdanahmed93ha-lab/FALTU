@@ -1,17 +1,30 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>F-A-L-T-U | Serverless University ERP</title>
+
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#02060D" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/mountable@0.75.0/build/stlite.css" />
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@stlite/mountable@0.75.0/build/stlite.css"
+  />
 </head>
+
 <body style="margin:0; background:#02060D; color:#FFFFFF; font-family:system-ui,sans-serif;">
+
   <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 16px; background:#091322; border-bottom:1px solid rgba(92,238,255,0.25);">
     <span style="font-weight:700; font-size:14px;">F-A-L-T-U ERP</span>
-    <a href="./FALTU_ERP.apk" download="FALTU_ERP.apk" style="padding:8px 16px; border-radius:999px; background:#067A9E; color:#FFFFFF; text-decoration:none; font-size:13px; font-weight:700; border:1px solid #5CEEFF;">
+
+    <a
+      href="./FALTU_ERP.apk"
+      download="FALTU_ERP.apk"
+      style="padding:8px 16px; border-radius:999px; background:#067A9E; color:#FFFFFF; text-decoration:none; font-size:13px; font-weight:700; border:1px solid #5CEEFF;"
+    >
       Download FALTU_ERP.apk
     </a>
   </div>
@@ -19,6 +32,7 @@
   <div id="root"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@stlite/mountable@0.75.0/build/stlite.js"></script>
+
   <script>
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch((err) => {
@@ -26,18 +40,29 @@
       });
     }
 
-    stlite.mount({
-      requirements: ["numpy", "pandas", "plotly", "scikit-learn"],
-      entrypoint: "app_serverless.py",
-      files: {
-        "akatsuki.db": { url: "./akatsuki.db" },
-        "app_serverless.py": { url: "./app_serverless.py" }
-      },
-      idbfsMountpoints: ["/mnt/persist"]
-    }, document.getElementById("root")).catch((err) => {
+    try {
+      stlite.mount({
+        requirements: ["numpy", "pandas", "plotly", "scikit-learn"],
+
+        entrypoint: "app_serverless.py",
+
+        files: {
+          "akatsuki.db": { url: "./akatsuki.db" },
+          "app_serverless.py": { url: "./app_serverless.py" }
+        },
+
+        idbfsMountpoints: ["/mnt/persist"]
+
+      }, document.getElementById("root"));
+
+    } catch (err) {
+      console.error("FALTU startup error:", err);
+
       document.getElementById("root").innerHTML =
-        "<div style='padding:24px; color:#ff8a80;'>Failed to start serverless ERP: " + err.message + "</div>";
-    });
+        "<div style='padding:24px;color:#ff8a80;'>Startup error: " +
+        String(err) + "</div>";
+    }
   </script>
+
 </body>
 </html>
