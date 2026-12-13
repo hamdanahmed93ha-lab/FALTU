@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+.env
+.env.*
+build/
+dist/
+*.log
+
+FALTU_ERP_Portable.zip
+models/fast_copilot/model.safetensors
