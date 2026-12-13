@@ -1,4 +1,4 @@
-import hashlib
+﻿import hashlib
 import os
 import shutil
 import pyodide_js
@@ -234,12 +234,12 @@ if not st.session_state.logged_in and st.session_state.show_landing:
 
     _, c_mid, _ = st.columns([1, 2, 1])
     with c_mid:
-        if st.button("Get Started  →", width="stretch", type="primary", key="start_btn"):
+        if st.button("Get Started  →", use_container_width=True, type="primary", key="start_btn"):
             st.session_state.show_landing = False
             st.rerun()
 
         st.markdown("<div style='height:8px;'></div>", unsafe_allow_html=True)
-        if st.button("📲 Download / Install App (Offline)", width="stretch", key="dl_app_btn"):
+        if st.button("📲 Download / Install App (Offline)", use_container_width=True, key="dl_app_btn"):
             st.success(
                 "**Install on Phone (Android / iOS):** Tap your browser menu (**⋮** in Chrome or **Share** in Safari) → **Add to Home screen / Install App**.\n\n"
                 "**Install on Windows / Mac:** Click the **Install F-A-L-T-U** icon in your browser's address bar to run as a standalone desktop app with zero backend server."
@@ -258,7 +258,7 @@ if not st.session_state.logged_in:
     if role.startswith("🏛️"):
         uid = st.text_input("Admin ID", value="UNIV_DEAN_01")
         pwd = st.text_input("Password", type="password", value="admin@2026")
-        if st.button("Login as Main Admin →", type="primary", width="stretch"):
+        if st.button("Login as Main Admin →", type="primary", use_container_width=True):
             if verify_user(uid, "Main Admin", pwd):
                 st.session_state.update(logged_in=True, role="Main Admin", entity_id=uid)
                 st.rerun()
@@ -267,7 +267,7 @@ if not st.session_state.logged_in:
     elif role.startswith("👔"):
         sel = st.selectbox("Select HOD", (depts_df["dept_code"] + " — " + depts_df["hod_name"]).tolist())
         pwd = st.text_input("Password", type="password", value="hod@123")
-        if st.button("Login as HOD →", type="primary", width="stretch"):
+        if st.button("Login as HOD →", type="primary", use_container_width=True):
             did = sel.split(" — ")[0]
             if verify_user(did, "HOD", pwd):
                 st.session_state.update(logged_in=True, role="HOD", entity_id=did)
@@ -277,7 +277,7 @@ if not st.session_state.logged_in:
     elif role.startswith("👩‍🏫"):
         sel = st.selectbox("Select Teacher", (teachers_df["teacher_id"] + " — " + teachers_df["teacher_name"] + " (" + teachers_df["subject_name"] + ")").tolist())
         pwd = st.text_input("Password", type="password", value="teacher@123")
-        if st.button("Login as Teacher →", type="primary", width="stretch"):
+        if st.button("Login as Teacher →", type="primary", use_container_width=True):
             tid = sel.split(" — ")[0]
             if verify_user(tid, "Teacher", pwd):
                 st.session_state.update(logged_in=True, role="Teacher", entity_id=tid)
@@ -287,7 +287,7 @@ if not st.session_state.logged_in:
     else:
         sel = st.selectbox("Select Student", (students_df["student_id"] + " — " + students_df["name"] + " (" + students_df["dept_code"] + ")").tolist())
         pwd = st.text_input("Password", type="password", value="student@123")
-        if st.button("Enter Student Portal →", type="primary", width="stretch"):
+        if st.button("Enter Student Portal →", type="primary", use_container_width=True):
             sid = sel.split(" — ")[0]
             if verify_user(sid, "Student", pwd):
                 st.session_state.update(logged_in=True, role="Student", entity_id=sid)
@@ -295,7 +295,7 @@ if not st.session_state.logged_in:
             else:
                 st.error("Invalid Student password (Default: student@123)")
 
-    if st.button("← Back to Welcome Screen", width="stretch"):
+    if st.button("← Back to Welcome Screen", use_container_width=True):
         st.session_state.show_landing = True
         st.rerun()
     st.stop()
@@ -304,7 +304,7 @@ if not st.session_state.logged_in:
 with st.sidebar:
     st.markdown("### 🏛️ F-A-L-T-U")
     st.caption(f"{st.session_state.role} • `{st.session_state.entity_id}`")
-    if st.button("Switch Role / Logout", width="stretch"):
+    if st.button("Switch Role / Logout", use_container_width=True):
         st.session_state.logged_in = False
         st.rerun()
 
@@ -323,9 +323,9 @@ if st.session_state.role == "Student":
 
     tab1, tab2, tab3 = st.tabs(["📚 Subject Marks", "🤖 Instant AI Mentor", "🎛️ CGPA Simulator"])
     with tab1:
-        st.dataframe(s_sub[["subject_code", "subject_name", "attendance_pct", "internal_1", "internal_2", "lab_score", "assignment_score", "late_submissions"]], width="stretch", hide_index=True)
+        st.dataframe(s_sub[["subject_code", "subject_name", "attendance_pct", "internal_1", "internal_2", "lab_score", "assignment_score", "late_submissions"]], use_container_width=True, hide_index=True)
         fig = px.bar(s_sub, x="subject_name", y=["internal_1", "internal_2", "lab_score"], barmode="group", title="Subject-Wise Score Comparison")
-        st.plotly_chart(style_plotly(fig), width="stretch")
+        st.plotly_chart(style_plotly(fig), use_container_width=True)
 
     with tab2:
         weak_s = s_sub.assign(tot=s_sub["internal_1"] + s_sub["internal_2"] + s_sub["lab_score"] + s_sub["assignment_score"]).sort_values("tot").iloc[0]
@@ -376,7 +376,7 @@ elif st.session_state.role == "Teacher":
             st.cache_data.clear()
             st.success("Saved instantly to local IndexedDB!")
             st.rerun()
-    st.dataframe(t_rec[["student_id", "name", "year_of_study", "attendance_pct", "internal_1", "internal_2", "lab_score"]], width="stretch", hide_index=True)
+    st.dataframe(t_rec[["student_id", "name", "year_of_study", "attendance_pct", "internal_1", "internal_2", "lab_score"]], use_container_width=True, hide_index=True)
 
 else:
     scope = students_df if st.session_state.role == "Main Admin" else students_df[students_df["dept_code"] == st.session_state.entity_id]
@@ -386,5 +386,5 @@ else:
     with c2: render_kpi("Avg Predicted CGPA", f"{scope['pred_cgpa'].mean():.2f}", "10-Point Scale", "green")
     with c3: render_kpi("High-Risk Alerts", int((scope["pred_risk_code"] == 2).sum()), "Requires Mentoring", "red")
     fig_r = px.bar(scope, x="dept_code", color="pred_risk", barmode="group", color_discrete_map=RISK_COLORS, title="Risk Distribution")
-    st.plotly_chart(style_plotly(fig_r), width="stretch")
-    st.dataframe(scope[["student_id", "name", "dept_code", "year_of_study", "attendance_pct", "pred_cgpa", "pred_risk", "persona"]], width="stretch", hide_index=True)
+    st.plotly_chart(style_plotly(fig_r), use_container_width=True)
+    st.dataframe(scope[["student_id", "name", "dept_code", "year_of_study", "attendance_pct", "pred_cgpa", "pred_risk", "persona"]], use_container_width=True, hide_index=True)
